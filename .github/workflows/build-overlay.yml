@@ -35,6 +35,15 @@ jobs:
           echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
 
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('android/**/*.gradle*', 'android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-${{ runner.os }}-
+
       # 仓库本身不带网关二进制和 DSH 内核资产（都是构建产物，.gitignore 排除）。
       # 这里直接从官方 3.19.0 发布包取对应的 lib / assets，保证与 3.19.0 源码配套。
       - name: Restore prebuilt gateway and DSH payload from official 3.19.0 APK
@@ -44,8 +53,9 @@ jobs:
             https://github.com/Hy-ou/workbuddy-agent-apk/releases/download/v3.19.0/Workbuddy-Agent-3.19.0.apk
           rm -rf /tmp/wb-unpack && mkdir -p /tmp/wb-unpack
           # dsh-plugins 在源码的 android/dsh/assets 里也有一份（gradle 会合并），
-          # 从官方包里再拷一份会触发 mergeAssets 的 Duplicate resources。
-          unzip -q /tmp/wb-official.apk 'lib/*' 'assets/*' -x 'assets/dsh-plugins/*' -d /tmp/wb-unpack
+          # dexopt 基线由 AGP 自己生成；从官方包里再拷一份会重复。
+          unzip -q /tmp/wb-official.apk 'lib/*' 'assets/*' \
+            -x 'assets/dsh-plugins/*' 'assets/dexopt/*' -d /tmp/wb-unpack
           mkdir -p android/app/src/main/jniLibs
           cp -r /tmp/wb-unpack/lib/. android/app/src/main/jniLibs/
           cp -r /tmp/wb-unpack/assets/. android/app/src/main/assets/
