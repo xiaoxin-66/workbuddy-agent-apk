@@ -17,6 +17,7 @@ import android.os.PowerManager
 import android.util.Log
 import com.workbuddy2api.panel.MainActivity
 import com.workbuddy2api.panel.R
+import com.workbuddy2api.panel.util.OverlayKeepalive
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -75,6 +76,8 @@ class GatewayService : Service() {
             // 部分 ROM 冻结 UID 时会把 wakelock 置为 DISABLED、解冻后再放回来；
             // 这里兜一手，确认锁真的还在（幂等，isHeld 时直接返回）。
             acquireWakeLock()
+            // 悬浮窗权限如果刚授权/刚被收回，这里跟着补齐或撤掉（幂等）。
+            OverlayKeepalive.sync(this@GatewayService)
             if (!manager.isRunning()) {
                 Log.w(TAG, "看门狗：网关未运行，重新拉起")
                 scope.launch { runCatching { manager.ensureRunning() } }
@@ -89,6 +92,7 @@ class GatewayService : Service() {
         createChannel()
         startForegroundCompat(buildNotification())
         acquireWakeLock()
+        OverlayKeepalive.sync(this)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -99,6 +103,7 @@ class GatewayService : Service() {
         handler.removeCallbacks(heartbeat)
         handler.postDelayed(heartbeat, HEARTBEAT_MS)
         acquireWakeLock()
+        OverlayKeepalive.sync(this)
         return START_STICKY
     }
 
@@ -127,6 +132,7 @@ class GatewayService : Service() {
         handler.removeCallbacksAndMessages(null)
         scope.cancel()
         releaseWakeLock()
+        OverlayKeepalive.hide(this)
         // 只有用户主动停止（断开连接 / 关网关）才杀子进程；系统回收时保留现场，
         // 等 START_STICKY 把服务重建起来后由 onStartCommand 重新拉起网关。
         val manager = LocalGatewayManager.get(this)

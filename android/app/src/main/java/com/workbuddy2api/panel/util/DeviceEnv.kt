@@ -24,6 +24,12 @@ object DeviceEnv {
             pm.isIgnoringBatteryOptimizations(context.packageName)
         }.getOrDefault(false)
 
+    /** 是否已获得「显示在其他应用上层」（悬浮窗）权限。 */
+    fun canDrawOverlays(context: Context): Boolean = OverlayKeepalive.canDraw(context)
+
+    /** 打开系统的「显示在其他应用上层」授权页。 */
+    fun requestOverlayPermission(context: Context) = OverlayKeepalive.request(context)
+
     /** 申请忽略电池优化；部分 ROM 无逐应用弹窗，回退到设置列表。 */
     fun requestIgnoreBatteryOptimization(context: Context) {
         val direct = Intent(

@@ -49,11 +49,13 @@ fun DiagnosticsCard(modifier: Modifier = Modifier) {
     val scope = rememberCoroutineScope()
 
     var batteryOk by remember { mutableStateOf(DeviceEnv.isIgnoringBatteryOptimizations(context)) }
+    var overlayOk by remember { mutableStateOf(DeviceEnv.canDrawOverlays(context)) }
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
                 batteryOk = DeviceEnv.isIgnoringBatteryOptimizations(context)
+                overlayOk = DeviceEnv.canDrawOverlays(context)
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
@@ -111,6 +113,25 @@ fun DiagnosticsCard(modifier: Modifier = Modifier) {
                 StatusChip("已完成", Tone.Ok)
             } else {
                 WbButton("去设置", onClick = { DeviceEnv.requestIgnoreBatteryOptimization(context) })
+            }
+        }
+        Spacer(Modifier.height(10.dp))
+
+        // 悬浮窗保活
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("悬浮窗保活", style = MaterialTheme.typography.bodyMedium, color = wb.ink)
+                Text(
+                    if (overlayOk) "已授权：网关服务会挂 1×1 透明悬浮窗，系统会把应用当作可见"
+                    else "未授权：授权后网关会自动挂透明悬浮窗，降低锁屏冻结概率",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (overlayOk) wb.ok else wb.ink3,
+                )
+            }
+            if (overlayOk) {
+                StatusChip("已完成", Tone.Ok)
+            } else {
+                WbButton("去授权", onClick = { DeviceEnv.requestOverlayPermission(context) })
             }
         }
         Spacer(Modifier.height(10.dp))

@@ -1,0 +1,56 @@
+name: Build overlay-keepalive APK
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: overlay-keepalive-apk
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK 35
+        run: |
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
+      # 仓库本身不带网关二进制和 DSH 内核资产（都是构建产物，.gitignore 排除）。
+      # 这里直接从官方 3.19.0 发布包取对应的 lib / assets，保证与 3.19.0 源码配套。
+      - name: Restore prebuilt gateway and DSH payload from official 3.19.0 APK
+        run: |
+          set -e
+          curl -fL --retry 3 -o /tmp/wb-official.apk \
+            https://github.com/Hy-ou/workbuddy-agent-apk/releases/download/v3.19.0/Workbuddy-Agent-3.19.0.apk
+          rm -rf /tmp/wb-unpack && mkdir -p /tmp/wb-unpack
+          unzip -q /tmp/wb-official.apk 'lib/*' 'assets/*' -d /tmp/wb-unpack
+          mkdir -p android/app/src/main/jniLibs
+          cp -r /tmp/wb-unpack/lib/. android/app/src/main/jniLibs/
+          cp -r /tmp/wb-unpack/assets/. android/app/src/main/assets/
+
+      - name: Build release APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Workbuddy-Agent-3.19.0-overlay
+          path: android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
