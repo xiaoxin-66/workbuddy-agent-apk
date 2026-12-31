@@ -43,7 +43,9 @@ jobs:
           curl -fL --retry 3 -o /tmp/wb-official.apk \
             https://github.com/Hy-ou/workbuddy-agent-apk/releases/download/v3.19.0/Workbuddy-Agent-3.19.0.apk
           rm -rf /tmp/wb-unpack && mkdir -p /tmp/wb-unpack
-          unzip -q /tmp/wb-official.apk 'lib/*' 'assets/*' -d /tmp/wb-unpack
+          # dsh-plugins 在源码的 android/dsh/assets 里也有一份（gradle 会合并），
+          # 从官方包里再拷一份会触发 mergeAssets 的 Duplicate resources。
+          unzip -q /tmp/wb-official.apk 'lib/*' 'assets/*' -x 'assets/dsh-plugins/*' -d /tmp/wb-unpack
           mkdir -p android/app/src/main/jniLibs
           cp -r /tmp/wb-unpack/lib/. android/app/src/main/jniLibs/
           cp -r /tmp/wb-unpack/assets/. android/app/src/main/assets/
