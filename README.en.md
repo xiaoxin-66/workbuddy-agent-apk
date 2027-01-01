@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/Hy-ou/workbuddy-agent-apk">
+  <a href="https://github.com/xiaoxin-66/workbuddy-agent-apk">
     <img src="assets/brand/logo.png" width="108" alt="Workbuddy Agent" />
   </a>
 </p>
@@ -11,15 +11,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Hy-ou/workbuddy-agent-apk/releases/latest">Download APK</a> ·
+  <a href="https://github.com/xiaoxin-66/workbuddy-agent-apk/releases/latest">Download APK</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="CHANGELOG.md">Changelog</a> ·
   <a href="README.md">简体中文</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Hy-ou/workbuddy-agent-apk/releases/latest">
-    <img alt="Release" src="https://img.shields.io/github/v/release/Hy-ou/workbuddy-agent-apk?style=for-the-badge&label=RELEASE&labelColor=1E1B4B&color=6366F1&logo=android&logoColor=white" />
+  <a href="https://github.com/xiaoxin-66/workbuddy-agent-apk/releases/latest">
+    <img alt="Release" src="https://img.shields.io/github/v/release/xiaoxin-66/workbuddy-agent-apk?style=for-the-badge&label=RELEASE&labelColor=1E1B4B&color=6366F1&logo=android&logoColor=white" />
   </a>
   <img alt="Platform" src="https://img.shields.io/badge/PLATFORM-Android%207.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" />
   <img alt="APK size" src="https://img.shields.io/badge/APK-116.9%20MiB-0EA5E9?style=for-the-badge&logo=androidstudio&logoColor=white" />
@@ -36,16 +36,16 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Hy-ou/workbuddy-agent-apk/stargazers">
-    <img alt="Stars" src="https://img.shields.io/github/stars/Hy-ou/workbuddy-agent-apk?style=flat&logo=github&label=Stars&color=F59E0B" />
+  <a href="https://github.com/xiaoxin-66/workbuddy-agent-apk/stargazers">
+    <img alt="Stars" src="https://img.shields.io/github/stars/xiaoxin-66/workbuddy-agent-apk?style=flat&logo=github&label=Stars&color=F59E0B" />
   </a>
-  <img alt="Downloads" src="https://img.shields.io/github/downloads/Hy-ou/workbuddy-agent-apk/total?style=flat&logo=github&label=Downloads&color=22C55E" />
-  <a href="https://github.com/Hy-ou/workbuddy-agent-apk/commits/main">
-    <img alt="Last commit" src="https://img.shields.io/github/last-commit/Hy-ou/workbuddy-agent-apk?style=flat&logo=git&label=Last%20Commit&color=64748B" />
+  <img alt="Downloads" src="https://img.shields.io/github/downloads/xiaoxin-66/workbuddy-agent-apk/total?style=flat&logo=github&label=Downloads&color=22C55E" />
+  <a href="https://github.com/xiaoxin-66/workbuddy-agent-apk/commits/main">
+    <img alt="Last commit" src="https://img.shields.io/github/last-commit/xiaoxin-66/workbuddy-agent-apk?style=flat&logo=git&label=Last%20Commit&color=64748B" />
   </a>
 </p>
 
-> Free and open source under the MIT license. The only official download is [GitHub Releases](https://github.com/Hy-ou/workbuddy-agent-apk/releases). If you paid for it, ask the seller for a refund.
+> Free and open source under the MIT license. The only official download is [GitHub Releases](https://github.com/xiaoxin-66/workbuddy-agent-apk/releases). If you paid for it, ask the seller for a refund.
 
 ## What it does
 
@@ -92,7 +92,7 @@ For AI developers and cross-border users, IPWO provides rotating residential pro
 
 ### 1. Install
 
-Download `Workbuddy-Agent-*.apk` from [Releases](https://github.com/Hy-ou/workbuddy-agent-apk/releases/latest); `SHA256SUMS` is on the same page. Or run:
+Download `Workbuddy-Agent-*.apk` from [Releases](https://github.com/xiaoxin-66/workbuddy-agent-apk/releases/latest); `SHA256SUMS` is on the same page. Or run:
 
 ```bash
 adb install -r Workbuddy-Agent-*.apk

@@ -25,7 +25,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.GppMaybe
 import androidx.compose.material.icons.outlined.OpenInNew
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -48,10 +47,6 @@ import com.workbuddy2api.panel.util.UpdateChecker
 
 const val PROJECT_URL: String = "https://github.com/" + UpdateChecker.REPO
 const val RELEASES_URL: String = PROJECT_URL + "/releases"
-const val GITHUB_PROFILE_URL: String = "https://github.com/Hy-ou"
-const val BILIBILI_URL: String = "https://space.bilibili.com/279939848"
-private const val BILIBILI_NAME = "小吖么小飞飞"
-private const val BILIBILI_UID = "279939848"
 
 private const val PREFS = "wb_notice"
 private const val KEY_SEEN_VERSION = "notice_seen_version"
@@ -123,7 +118,7 @@ fun OfficialNoticeScreen(onClose: () -> Unit) {
                     }
                     Spacer(Modifier.height(18.dp))
                     Text(
-                        text = "认准官方下载渠道",
+                        text = "认准下载渠道",
                         style = MaterialTheme.typography.headlineMedium,
                         color = c.ink,
                     )
@@ -131,14 +126,14 @@ fun OfficialNoticeScreen(onClose: () -> Unit) {
                     Text(
                         text = "近期出现冒充 Workbuddy Agent 的盗版网站和改版安装包，存在投毒风险。" +
                             "本项目开源免费，作者不收费售卖，也没有授权任何第三方代售；" +
-                            "如果你是花钱买的，请立刻找卖家退款。请仅通过下方官方渠道获取。",
+                            "如果你是花钱买的，请立刻找卖家退款。请仅通过下方渠道获取。",
                         style = MaterialTheme.typography.bodyMedium,
                         color = c.ink2,
                     )
                     Spacer(Modifier.height(24.dp))
 
                     Text(
-                        text = "唯一官方渠道",
+                        text = "唯一获取渠道",
                         style = MaterialTheme.typography.labelLarge,
                         color = c.ink3,
                     )
@@ -148,33 +143,8 @@ fun OfficialNoticeScreen(onClose: () -> Unit) {
                             iconRes = R.drawable.ic_github,
                             iconTint = c.ink,
                             title = "GitHub 仓库",
-                            subtitle = "github.com/Hy-ou/workbuddy-agent-apk",
+                            subtitle = PROJECT_URL.removePrefix("https://"),
                             onClick = { openUrl(ctx, PROJECT_URL) },
-                        )
-                        HorizontalDivider(color = c.lineSoft)
-                        NoticeLinkRow(
-                            iconRes = R.drawable.ic_github,
-                            iconTint = c.ink,
-                            title = "GitHub 主页",
-                            subtitle = "github.com/Hy-ou",
-                            onClick = { openUrl(ctx, GITHUB_PROFILE_URL) },
-                        )
-                    }
-                    Spacer(Modifier.height(22.dp))
-
-                    Text(
-                        text = "作者主页 · Hy-ou",
-                        style = MaterialTheme.typography.labelLarge,
-                        color = c.ink3,
-                    )
-                    Spacer(Modifier.height(8.dp))
-                    WbCard {
-                        NoticeLinkRow(
-                            iconRes = R.drawable.ic_bilibili,
-                            iconTint = Color(0xFFFB7299),
-                            title = "哔哩哔哩",
-                            subtitle = BILIBILI_NAME,
-                            onClick = { openBilibili(ctx) },
                         )
                     }
                     Spacer(Modifier.height(20.dp))
@@ -257,21 +227,3 @@ private fun openUrl(context: Context, url: String) {
     }
 }
 
-private fun openBilibili(context: Context) {
-    val space = Uri.parse("bilibili://space/$BILIBILI_UID")
-    val web = Uri.parse(BILIBILI_URL)
-    for (pkg in listOf("tv.danmaku.bili", "com.bilibili.app.in")) {
-        for (uri in listOf(space, web)) {
-            val ok = runCatching {
-                context.startActivity(
-                    Intent(Intent.ACTION_VIEW, uri)
-                        .setPackage(pkg)
-                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-                )
-                true
-            }.getOrDefault(false)
-            if (ok) return
-        }
-    }
-    openUrl(context, BILIBILI_URL)
-}

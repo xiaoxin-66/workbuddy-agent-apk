@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/Hy-ou/workbuddy-agent-apk">
+  <a href="https://github.com/xiaoxin-66/workbuddy-agent-apk">
     <img src="assets/brand/logo.png" width="108" alt="Workbuddy Agent" />
   </a>
 </p>
@@ -11,15 +11,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Hy-ou/workbuddy-agent-apk/releases/latest">下载 APK</a> ·
+  <a href="https://github.com/xiaoxin-66/workbuddy-agent-apk/releases/latest">下载 APK</a> ·
   <a href="#快速开始">快速开始</a> ·
   <a href="CHANGELOG.md">更新日志</a> ·
   <a href="README.en.md">English</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Hy-ou/workbuddy-agent-apk/releases/latest">
-    <img alt="Release" src="https://img.shields.io/github/v/release/Hy-ou/workbuddy-agent-apk?style=for-the-badge&label=RELEASE&labelColor=1E1B4B&color=6366F1&logo=android&logoColor=white" />
+  <a href="https://github.com/xiaoxin-66/workbuddy-agent-apk/releases/latest">
+    <img alt="Release" src="https://img.shields.io/github/v/release/xiaoxin-66/workbuddy-agent-apk?style=for-the-badge&label=RELEASE&labelColor=1E1B4B&color=6366F1&logo=android&logoColor=white" />
   </a>
   <img alt="Platform" src="https://img.shields.io/badge/PLATFORM-Android%207.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" />
   <img alt="APK size" src="https://img.shields.io/badge/APK-116.9%20MiB-0EA5E9?style=for-the-badge&logo=androidstudio&logoColor=white" />
@@ -36,16 +36,16 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Hy-ou/workbuddy-agent-apk/stargazers">
-    <img alt="Stars" src="https://img.shields.io/github/stars/Hy-ou/workbuddy-agent-apk?style=flat&logo=github&label=Stars&color=F59E0B" />
+  <a href="https://github.com/xiaoxin-66/workbuddy-agent-apk/stargazers">
+    <img alt="Stars" src="https://img.shields.io/github/stars/xiaoxin-66/workbuddy-agent-apk?style=flat&logo=github&label=Stars&color=F59E0B" />
   </a>
-  <img alt="Downloads" src="https://img.shields.io/github/downloads/Hy-ou/workbuddy-agent-apk/total?style=flat&logo=github&label=Downloads&color=22C55E" />
-  <a href="https://github.com/Hy-ou/workbuddy-agent-apk/commits/main">
-    <img alt="Last commit" src="https://img.shields.io/github/last-commit/Hy-ou/workbuddy-agent-apk?style=flat&logo=git&label=Last%20Commit&color=64748B" />
+  <img alt="Downloads" src="https://img.shields.io/github/downloads/xiaoxin-66/workbuddy-agent-apk/total?style=flat&logo=github&label=Downloads&color=22C55E" />
+  <a href="https://github.com/xiaoxin-66/workbuddy-agent-apk/commits/main">
+    <img alt="Last commit" src="https://img.shields.io/github/last-commit/xiaoxin-66/workbuddy-agent-apk?style=flat&logo=git&label=Last%20Commit&color=64748B" />
   </a>
 </p>
 
-> 项目以 MIT 许可开源，免费使用。唯一发布地址是 [GitHub Releases](https://github.com/Hy-ou/workbuddy-agent-apk/releases)。如果你是花钱买的，请直接找卖家退款。
+> 项目以 MIT 许可开源，免费使用。唯一发布地址是 [GitHub Releases](https://github.com/xiaoxin-66/workbuddy-agent-apk/releases)。如果你是花钱买的，请直接找卖家退款。
 
 ## 它是干什么的
 
@@ -92,7 +92,7 @@ App 里还带了一个原生助手和一个 DSH 内核控制台，方便直接�
 
 ### 1. 安装
 
-从 [Releases](https://github.com/Hy-ou/workbuddy-agent-apk/releases/latest) 下载 `Workbuddy-Agent-*.apk`，同页有 `SHA256SUMS`。也可以直接：
+从 [Releases](https://github.com/xiaoxin-66/workbuddy-agent-apk/releases/latest) 下载 `Workbuddy-Agent-*.apk`，同页有 `SHA256SUMS`。也可以直接：
 
 ```bash
 adb install -r Workbuddy-Agent-*.apk

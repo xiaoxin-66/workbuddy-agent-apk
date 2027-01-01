@@ -270,6 +270,14 @@ private fun ConfigForm(
     var keepaliveHours by remember { mutableStateOf(base.hoursAt("schedule.keepalive_hours")) }
     var growthHours by remember { mutableStateOf(base.hoursAt("schedule.growth_hours")) }
 
+    // 登录状态保活（桌面端会话心跳）：按分钟间隔自动续期，避免账号掉线要重新登录。
+    var sessionHeartbeatEnabled by remember {
+        mutableStateOf(base.boolAt("schedule.session_heartbeat_enabled", true))
+    }
+    var sessionHeartbeatMinutes by remember {
+        mutableStateOf(base.strAt("schedule.session_heartbeat_minutes").ifBlank { "10" })
+    }
+
     // ── 调度与冷却 ──────────────────────────────────────────
     var maxInFlight by remember { mutableStateOf(base.strAt("pool.max_in_flight")) }
     var maxInFlightGlobal by remember { mutableStateOf(base.strAt("pool.max_in_flight_global")) }
@@ -309,6 +317,11 @@ private fun ConfigForm(
         patch = patch.putPath("schedule.activity_hours", hoursPrimitive(activityHours, "活动时刻"))
         patch = patch.putPath("schedule.keepalive_hours", hoursPrimitive(keepaliveHours, "保活时刻"))
         patch = patch.putPath("schedule.growth_hours", hoursPrimitive(growthHours, "成长时刻"))
+        patch = patch.putPath("schedule.session_heartbeat_enabled", JsonPrimitive(sessionHeartbeatEnabled))
+        patch = patch.putPath(
+            "schedule.session_heartbeat_minutes",
+            intPrimitive(sessionHeartbeatMinutes, "登录保活间隔"),
+        )
 
         patch = patch.putPath("pool.max_in_flight", intPrimitive(maxInFlight, "单账号并发上限"))
         patch = patch.putPath("pool.max_in_flight_global", intPrimitive(maxInFlightGlobal, "全局并发上限"))
@@ -455,6 +468,13 @@ private fun ConfigForm(
                 enabled = !saving,
                 onChange = { growthEnabled = it },
             )
+            SwitchRow(
+                title = "登录状态保活",
+                subtitle = "schedule.session_heartbeat_enabled",
+                checked = sessionHeartbeatEnabled,
+                enabled = !saving,
+                onChange = { sessionHeartbeatEnabled = it },
+            )
         }
 
         Spacer(Modifier.height(WbDimens.gap))
@@ -502,6 +522,14 @@ private fun ConfigForm(
                 onValueChange = { growthHours = it },
                 label = "成长时刻",
                 placeholder = "1",
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Spacer(Modifier.height(8.dp))
+            WbTextField(
+                value = sessionHeartbeatMinutes,
+                onValueChange = { sessionHeartbeatMinutes = it },
+                label = "登录保活间隔（分钟）",
+                placeholder = "10",
                 modifier = Modifier.fillMaxWidth(),
             )
         }

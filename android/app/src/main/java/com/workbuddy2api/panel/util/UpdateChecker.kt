@@ -13,7 +13,7 @@ import org.json.JSONObject
  */
 object UpdateChecker {
 
-    const val REPO = "Hy-ou/workbuddy-agent-apk"
+    const val REPO = "xiaoxin-66/workbuddy-agent-apk"
 
     data class Release(
         val tag: String,

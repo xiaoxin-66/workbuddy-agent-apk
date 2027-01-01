@@ -11,6 +11,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonObject
@@ -305,6 +306,7 @@ class LocalGatewayManager private constructor(private val app: Application) {
         val f = configFile()
         if (f.isFile && f.length() > 2) {
             disableUpstreamNotices(f)
+            applySessionKeepalive(f)
             return f
         }
         val port = pickPort()
@@ -343,6 +345,9 @@ class LocalGatewayManager private constructor(private val app: Application) {
                 put("growth_enabled", true)
                 put("balance_refresh_enabled", true)
                 put("balance_refresh_minutes", 5)
+                // 登录状态保活：每 10 分钟发一次会话心跳，避免登录态过期要重新登录。
+                put("session_heartbeat_enabled", true)
+                put("session_heartbeat_minutes", 10)
             }
         }
         f.writeText(json.toString())
@@ -364,6 +369,24 @@ class LocalGatewayManager private constructor(private val app: Application) {
             val updatedPanel = JsonObject(panel + ("announcements" to kotlinx.serialization.json.JsonPrimitive(false)) +
                 ("update_check" to kotlinx.serialization.json.JsonPrimitive(false)))
             val updated = JsonObject(root + ("panel" to updatedPanel))
+            f.writeText(updated.toString())
+        }
+    }
+
+    /** 老配置迁移：补上登录状态保活（每 10 分钟一次会话心跳）。已有设置则原样保留。 */
+    private fun applySessionKeepalive(f: File) {
+        runCatching {
+            val root = readConfig() ?: return
+            val sched = (root["schedule"] as? JsonObject) ?: JsonObject(emptyMap())
+            if (sched.containsKey("session_heartbeat_enabled") && sched.containsKey("session_heartbeat_minutes")) {
+                return
+            }
+            val updatedSched = JsonObject(
+                sched +
+                    ("session_heartbeat_enabled" to JsonPrimitive(true)) +
+                    ("session_heartbeat_minutes" to JsonPrimitive(10)),
+            )
+            val updated = JsonObject(root + ("schedule" to updatedSched))
             f.writeText(updated.toString())
         }
     }
