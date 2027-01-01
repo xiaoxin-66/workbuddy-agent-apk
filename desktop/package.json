@@ -1,0 +1,39 @@
+{
+  "name": "workbuddy-agent-desktop",
+  "version": "1.0.0",
+  "description": "Workbuddy Agent 桌面版：本地网关 + 管理面板",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never",
+    "dist:dir": "electron-builder --dir"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "com.workbuddy2api.panel.desktop",
+    "productName": "Workbuddy Agent",
+    "files": ["main.js", "package.json"],
+    "extraResources": [
+      {
+        "from": "gateway",
+        "to": "gateway"
+      }
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.utilities"
+    },
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "category": "Utility"
+    },
+    "artifactName": "Workbuddy-Agent-Desktop-${version}-${os}-${arch}.${ext}"
+  }
+}

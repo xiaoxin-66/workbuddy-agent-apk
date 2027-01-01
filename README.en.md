@@ -45,6 +45,8 @@
   </a>
 </p>
 
+> Desktop version (Windows / macOS / Linux): see [desktop/README.md](desktop/README.md).
+>
 > Free and open source under the MIT license. The only official download is [GitHub Releases](https://github.com/xiaoxin-66/workbuddy-agent-apk/releases). If you paid for it, ask the seller for a refund.
 
 ## What it does

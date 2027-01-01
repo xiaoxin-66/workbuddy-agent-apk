@@ -45,6 +45,8 @@
   </a>
 </p>
 
+> 电脑版（Windows / macOS / Linux）：见 [desktop/README.md](desktop/README.md)。
+>
 > 项目以 MIT 许可开源，免费使用。唯一发布地址是 [GitHub Releases](https://github.com/xiaoxin-66/workbuddy-agent-apk/releases)。如果你是花钱买的，请直接找卖家退款。
 
 ## 它是干什么的

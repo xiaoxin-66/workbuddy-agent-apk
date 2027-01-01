@@ -19,6 +19,11 @@ android/app/src/main/assets/payload-dsh.zip
 .tmp-*/
 !android/app/src/test/resources/live/*.json
 
+# ---- 桌面端（Electron）----
+desktop/node_modules/
+desktop/dist/
+desktop/gateway/
+
 # ---- 系统 ----
 .DS_Store
 Thumbs.db
