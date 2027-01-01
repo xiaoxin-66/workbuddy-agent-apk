@@ -13,17 +13,28 @@ android {
         applicationId = "com.workbuddy2api.panel"
         minSdk = 24
         targetSdk = 35
-        versionCode = 46
+        versionCode = 47
         versionName = "3.19.1"
         vectorDrawables { useSupportLibrary = true }
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
     }
 
+    signingConfigs {
+        create("release") {
+            // 固定签名（随仓库提交）：保证每次 CI 构建出来的 APK 签名一致，能直接覆盖升级。
+            storeFile = file("keystore/wb-release.p12")
+            storePassword = "workbuddy-agent"
+            keyAlias = "wb-release"
+            keyPassword = "workbuddy-agent"
+            storeType = "PKCS12"
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
-            // 本地可分发的 release 包：暂用 debug 签名，正式上架请替换为自己的 keystore。
-            signingConfig = signingConfigs.getByName("debug")
+            // 用仓库里固定的 release keystore 签名（以前用 debug 签名，CI 每次随机生成，签名会不一致）。
+            signingConfig = signingConfigs.getByName("release")
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
