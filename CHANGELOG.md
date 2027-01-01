@@ -5,6 +5,24 @@
 
 ---
 
+## 3.19.1 — 2027-01-01
+
+### 首次进入渠道页只留本仓库
+
+- 首次启动 / 更新后的「认准下载渠道」页删除 GitHub 主页与 B 站入口，只保留本仓库（`xiaoxin-66/workbuddy-agent-apk`）一行；检查更新也只看本仓库 Releases。
+- README / README.en / release/README 的下载链接与徽章改为本仓库。
+
+### 登录状态保活（会话心跳）默认每 10 分钟
+
+- 网关默认配置新增 `schedule.session_heartbeat_enabled=true`、`schedule.session_heartbeat_minutes=10`；老配置启动时自动补齐（已有时不覆盖）。
+- 设置页新增「登录状态保活」开关和「登录保活间隔（分钟）」输入框。
+
+### 版本
+
+- Android `3.19.1`（versionCode 46）；电脑端 `1.1.2`。
+
+---
+
 ## 3.19.0 — 2026-12-30
 
 ### 上游 401 即时识别与重新登录引导

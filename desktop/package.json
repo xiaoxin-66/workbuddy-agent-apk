@@ -1,6 +1,6 @@
 {
   "name": "workbuddy-agent-desktop",
-  "version": "1.0.0",
+  "version": "1.1.2",
   "description": "Workbuddy Agent 桌面版：本地网关 + 管理面板",
   "private": true,
   "main": "main.js",
